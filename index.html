@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>50-Year Investing Simulator</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- ========== INTRO ========== -->
+  <section id="screen-intro" class="screen active">
+    <h1>50-Year Investing Simulator</h1>
+    <p class="lead">
+      You are about to make 50 years of investing decisions. Each year you must
+      allocate exactly <strong>100%</strong> of your portfolio across cash,
+      bonds, an index ETF, sector ETFs, and individual stocks. After every year
+      you will see how each investment performed. Try to grow your portfolio as
+      much as you can.
+    </p>
+    <div class="card">
+      <label>Your name (optional, just for the screenshot)</label>
+      <input type="text" id="player-name" placeholder="Your name" />
+    </div>
+    <button id="btn-to-pregame" class="primary">Continue to pregame questions</button>
+  </section>
+
+  <!-- ========== PREGAME ========== -->
+  <section id="screen-pregame" class="screen">
+    <h2>Pregame Questions</h2>
+    <p class="lead">Answer all three questions before starting the simulation.</p>
+
+    <div class="card question">
+      <label for="pre1">1. What investment strategy do you think will make the most money over 50 years?</label>
+      <textarea id="pre1" rows="3"></textarea>
+    </div>
+
+    <div class="card question">
+      <label for="pre2">2. Do you think it is easy or hard to predict which stocks will perform best each year? Explain.</label>
+      <textarea id="pre2" rows="3"></textarea>
+    </div>
+
+    <div class="card question">
+      <label for="pre3">3. Would you rather invest in one or two companies, or in a broad market index? Why?</label>
+      <textarea id="pre3" rows="3"></textarea>
+    </div>
+
+    <button id="btn-start-game" class="primary">Start the simulation</button>
+  </section>
+
+  <!-- ========== ALLOCATION ========== -->
+  <section id="screen-allocate" class="screen">
+    <div class="hud">
+      <div><span class="hud-label">Year</span><span id="hud-year">1</span> / 50</div>
+      <div><span class="hud-label">Portfolio</span><span id="hud-value">$10,000</span></div>
+      <div><span class="hud-label">Allocated</span><span id="hud-total">0</span>%</div>
+    </div>
+
+    <h2>Allocate your portfolio for Year <span id="alloc-year">1</span></h2>
+    <p class="lead">Enter the % of your portfolio for each option. The total must equal 100%.</p>
+
+    <div class="quick-actions">
+      <button id="btn-clear">Clear all</button>
+      <button id="btn-repeat" title="Repeat last year's allocation">Repeat last year</button>
+      <button id="btn-all-index">100% Index ETF</button>
+      <button id="btn-all-cash">100% Cash</button>
+    </div>
+
+    <div id="allocation-groups"></div>
+
+    <div class="alloc-footer">
+      <div class="total-display">
+        Total allocated: <strong id="alloc-total-text">0%</strong>
+        <span id="alloc-warning"></span>
+      </div>
+      <button id="btn-submit-alloc" class="primary" disabled>Submit allocation &amp; advance year</button>
+    </div>
+  </section>
+
+  <!-- ========== RESULTS ========== -->
+  <section id="screen-results" class="screen">
+    <div class="hud">
+      <div><span class="hud-label">Year just completed</span><span id="results-year">1</span></div>
+      <div><span class="hud-label">Portfolio</span><span id="results-value">$10,000</span></div>
+      <div><span class="hud-label">Year return</span><span id="results-yearreturn">0%</span></div>
+    </div>
+
+    <h2>Year <span id="results-year2">1</span> Results</h2>
+    <p id="results-summary" class="lead"></p>
+
+    <div class="card">
+      <h3>How each investment performed this year</h3>
+      <table id="results-table">
+        <thead>
+          <tr><th>Investment</th><th>Your %</th><th>Return</th><th>Contribution</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Your portfolio over time</h3>
+      <div id="chart-wrap"></div>
+    </div>
+
+    <button id="btn-next-year" class="primary">Continue to next year</button>
+  </section>
+
+  <!-- ========== POSTGAME ========== -->
+  <section id="screen-postgame" class="screen">
+    <h2>Postgame Reflection</h2>
+    <p class="lead">
+      You finished 50 years. Your final portfolio value was
+      <strong id="postgame-value">$0</strong>. Answer all three questions before
+      you reach the final screen.
+    </p>
+
+    <div class="card question">
+      <label for="post1">1. Did the strategy you predicted at the start match what actually worked best? Why or why not?</label>
+      <textarea id="post1" rows="3"></textarea>
+    </div>
+
+    <div class="card question">
+      <label for="post2">2. What was the hardest part of trying to pick winning stocks or ETFs each year?</label>
+      <textarea id="post2" rows="3"></textarea>
+    </div>
+
+    <div class="card question">
+      <label for="post3">3. If you played the game again, what would you do differently and why?</label>
+      <textarea id="post3" rows="3"></textarea>
+    </div>
+
+    <button id="btn-finish" class="primary">Submit reflections</button>
+  </section>
+
+  <!-- ========== DONE ========== -->
+  <section id="screen-done" class="screen">
+    <h2>You finished the simulation!</h2>
+    <div class="card big-final">
+      <div class="big-label">Final portfolio value</div>
+      <div id="final-value" class="big-value">$0</div>
+      <div id="final-name" class="muted"></div>
+      <div id="final-strategy" class="muted"></div>
+    </div>
+
+    <div class="card">
+      <ul class="checks">
+        <li id="check-pre">✔ Pregame questions completed</li>
+        <li id="check-post">✔ Postgame reflection completed</li>
+        <li>✔ Played all 50 years</li>
+      </ul>
+    </div>
+
+    <div class="card highlight">
+      <h3>Submit this screen to your teacher</h3>
+      <p>
+        Take a screenshot of this entire page (or use Print → Save as PDF) and
+        submit it on the assignment page along with your handout.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Your portfolio history</h3>
+      <div id="final-chart-wrap"></div>
+    </div>
+
+    <button id="btn-restart" class="secondary">Play again</button>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
